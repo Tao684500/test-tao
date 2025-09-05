@@ -1,0 +1,106 @@
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Responsive Layout</title>
+  <link rel="stylesheet" href="responsive.css">
+</head>
+<body>
+
+  <section class="services">
+    <h1>1. จากข้อมูล array ให้เขียน loop เพื่อแสดงข้อมูลดังนี้ </h1>
+    <p>   
+        Array = [
+            ['a', 'b', 'c'],
+            ['d', 'e', 'f'],
+            ['g', 'h', 'i']
+        ];
+    </p>
+    <h2>ผลลัพธ์</h2>
+    <ul id="result"></ul>
+  </section>
+  <section class="services">
+    <h1>2. จากข้อมูล Array ให้สร้างฟังก์ชั่น JavaScript จัดข้อมูลให้อยู่ในรูปแบบต่อไปนี้</h1>
+    <p>   
+      Array = [a,b,c,d,e,f,g,h] 
+    </p>
+    <h2>ผลลัพธ์</h2>
+    <ul id="array-transform-result"></ul>
+  </section>
+  <section class="services">
+    <h1>3. เขียน Query เพื่อค้นหาข้อมูลของผู้ใช้งานที่มีอายุน้อยกว่า 25ปี โดยต้องการ Output เป็นคอลัมน์ ดังนี้ </h1>
+    <div class="table-container">
+        <table>
+            <thead>
+              <tr>
+                <th>title_name_th</th>
+                <th>first_name</th>
+                <th>last_name</th>
+                <th>age</th>
+                <th>email</th>
+                <th>username</th>
+                <th>Programming_name_en</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>นาย</td>
+                <td>Ricardo</td>
+                <td>Adoccia</td>
+                <td>65</td>
+                <td>Ricardo65@gmail.com</td>
+                <td>Ricardo65</td>
+                <td>Java</td>
+              </tr>
+              <tr>
+                <td>นาง</td>
+                <td>Anna</td>
+                <td>Moore</td>
+                <td>30</td>
+                <td>Anna30@gmail.com</td>
+                <td>Anna30</td>
+                <td>Python</td>
+              </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <pre><code>
+        SELECT 
+            t.title_name_th, 
+            u.first_name, 
+            u.last_name, 
+            u.age, 
+            u.email, 
+            u.username, 
+            p.programming_name_en
+        FROM tb_user u
+        JOIN tb_titled t 
+            ON u.titled = t.titled
+        JOIN tb_programming_language p 
+            ON u.programmingid = p.programmingid
+        WHERE u.age > 25;
+    </code></pre>
+  </section>
+<section class="services">
+  <h1>4. เคยใช้ Git มาก่อนหรือไม่ (หากเคยใช้ให้ส่งคำตอบคำสั่งพื้นฐานของ Git ในการใช้งานเบื้องต้น เช่น คำสั่งนี้ใช้ทำอะไร เป็นต้น)</h1>
+  <ul>
+    <li><code>git init</code> – สร้าง Git repository ใหม่ในโฟลเดอร์ปัจจุบัน</li>
+    <li><code>git clone &lt;url&gt;</code> – คัดลอก repository จาก remote มายังเครื่องเรา</li>
+    <li><code>git status</code> – ตรวจสอบสถานะไฟล์ที่เปลี่ยนแปลงใน working directory</li>
+    <li><code>git add &lt;file&gt;</code> – เพิ่มไฟล์เข้าสู่ staging area เพื่อเตรียม commit</li>
+    <li><code>git commit -m "message"</code> – บันทึกการเปลี่ยนแปลงลงใน repository พร้อมข้อความอธิบาย</li>
+    <li><code>git pull</code> – ดึงการเปลี่ยนแปลงล่าสุดจาก remote repository มารวมกับ local</li>
+    <li><code>git push</code> – ส่ง commit จาก local repository ขึ้นไปยัง remote repository</li>
+    <li><code>git branch</code> – แสดงรายชื่อ branch หรือสร้าง branch ใหม่</li>
+    <li><code>git checkout &lt;branch&gt;</code> – สลับไปยัง branch ที่ต้องการ</li>
+    <li><code>git merge &lt;branch&gt;</code> – รวมการเปลี่ยนแปลงจาก branch อื่นเข้ามาใน branch ปัจจุบัน</li>
+  </ul>
+</section>
+
+  <section class="services">
+    <h1>5. ออกแบบ HTML + CSS ตามดีไซน์ด้านล่างนี้ เพื่อให้สามารถรองรับ Responsive ทั้ง Desktop, Tablet, Mobile</h1>
+    <div class="responsive"></div>
+  </section>
+
+  <script src="app.js"></script>
+</body>
